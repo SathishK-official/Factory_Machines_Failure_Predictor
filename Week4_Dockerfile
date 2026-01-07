@@ -1,0 +1,29 @@
+# Week 4: Dockerfile for Predictive Maintenance API
+FROM python:3.10-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements
+COPY requirements.txt .
+
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application files
+COPY Week4_API.py .
+COPY final_model.pkl .
+COPY model_metadata.pkl .
+COPY feature_names.pkl .
+COPY explainer.pkl .
+COPY explain_function.pkl .
+
+# Expose port
+EXPOSE 5000
+
+# Set environment variables
+ENV FLASK_APP=Week4_API.py
+ENV PYTHONUNBUFFERED=1
+
+# Run the application
+CMD ["python", "Week4_API.py"]

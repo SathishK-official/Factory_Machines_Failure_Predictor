@@ -1,0 +1,50 @@
+======================================================================
+WEEK 3: MODEL EXPLAINABILITY REPORT
+======================================================================
+
+MODEL INFORMATION:
+  Model Type: XGBClassifier
+  Features: 54
+  Test Samples: 7200
+  Decision Threshold: 0.776
+
+TOP 10 MOST IMPORTANT FEATURES:
+  48. vibration_var_12h: 0.3230
+  34. vibration_lag_24h: 0.1428
+  17. vibration_std_12h: 0.1248
+  35. temperature_lag_24h: 0.0602
+  16. vibration_mean_12h: 0.0466
+  31. vibration_lag_12h: 0.0367
+  43. vibration_ema_12h: 0.0333
+  32. temperature_lag_12h: 0.0219
+  4. vibration_mean_1h: 0.0199
+  18. temperature_mean_12h: 0.0185
+
+EXAMPLE PREDICTIONS:
+
+High Risk:
+  Probability: 1.000
+  Top contributing features:
+    - vibration_ema_12h: increases risk by 0.093
+    - temperature_lag_12h: increases risk by 0.000
+    - vibration_lag_12h: increases risk by 0.000
+    - temperature_ema_12h: increases risk by 0.000
+    - vibration_std_12h: increases risk by 0.000
+
+Medium Risk:
+  Probability: 0.000
+  Top contributing features:
+    - temperature_ema_12h: decreases risk by 0.001
+    - vibration_ema_12h: increases risk by 0.000
+    - vibration_lag_24h: increases risk by 0.000
+    - temperature_mean_12h: increases risk by 0.000
+    - vibration_lag_12h: decreases risk by 0.000
+
+Low Risk:
+  Probability: 0.000
+  Top contributing features:
+    - temperature_ema_12h: decreases risk by 0.000
+    - vibration_ema_6h: decreases risk by 0.000
+    - vibration_lag_1h: increases risk by 0.000
+    - vibration_mean_1h: decreases risk by 0.000
+    - vibration_ema_3h: decreases risk by 0.000
